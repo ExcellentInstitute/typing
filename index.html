@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Excellent Institute - Beginner Typing Notes</title>
+    <title>Excellent Institute - English &amp; Odia Touch Typing Notes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         /* --- General Reset & Variables --- */
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -313,12 +314,136 @@
                 page-break-inside: avoid;
             }
             @page { margin: 0.5in; }
+            .floating-theme-btn, .theme-side-btn, #part8 { display: none !important; }
+            body.dark-mode, body.dark-mode .page-content, body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode p, body.dark-mode li, body.dark-mode td, body.dark-mode th {
+                color: #000 !important; background: #fff !important;
+            }
+        }
+
+        /* --- Odia Typography & Callout --- */
+        .odia {
+            font-family: 'Noto Sans Oriya', 'Kalinga', 'Nirmala UI', sans-serif;
+            font-weight: 700;
+            font-size: 1.08em;
+        }
+        .odia-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            color: #78350f;
+        }
+        .nav-group-label {
+            font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+            text-transform: uppercase; color: #38bdf8;
+            padding: 10px 20px 6px 20px; background: rgba(14, 165, 233, 0.08);
+        }
+        .nav-item.odia-nav { border-left: 4px solid #f59e0b; background: rgba(245, 158, 11, 0.08); }
+        .nav-item.lab-nav { border-left: 4px solid #10b981; background: rgba(16, 185, 129, 0.08); }
+
+        .sidebar-btn-row { display: flex; gap: 8px; }
+        .sidebar-btn-row .print-btn { flex: 1; }
+        .theme-side-btn {
+            background: #1e293b; color: #f8fafc; border: 1px solid #475569;
+            padding: 10px 13px; border-radius: 6px; cursor: pointer; font-size: 1.05rem;
+        }
+        .theme-side-btn:hover { border-color: #38bdf8; }
+
+        /* Floating Theme Toggle (Always accessible on Mobile & ?chapter=N) */
+        .floating-theme-btn {
+            position: fixed; top: 12px; right: 14px; z-index: 1200;
+            width: 40px; height: 40px; border-radius: 50%;
+            border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a;
+            font-size: 1.08rem; cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .floating-theme-btn:hover { border-color: var(--secondary); transform: scale(1.05); }
+
+        /* Interactive Live Typing Lab */
+        .lab-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+        .lab-pill {
+            padding: 8px 14px; border-radius: 999px; border: 1px solid #cbd5e1;
+            background: #f8fafc; color: #334155; font-weight: 700; font-size: 0.88rem;
+            cursor: pointer; font-family: inherit;
+        }
+        .lab-pill.active { background: var(--secondary); border-color: var(--secondary); color: #ffffff; }
+        .lab-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+        .lab-stat-card {
+            background: #f8fafc; border: 1px solid #cbd5e1;
+            border-radius: 8px; padding: 12px 8px; text-align: center;
+        }
+        .lab-stat-val { font-size: 1.4rem; font-weight: 800; color: var(--secondary); }
+        .lab-stat-lbl { font-size: 0.74rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+        .lab-prompt {
+            background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px;
+            padding: 16px; font-size: 1.18rem; line-height: 1.85;
+            font-family: 'Courier New', 'Noto Sans Oriya', monospace;
+            margin-bottom: 12px; word-break: break-word;
+        }
+        .lab-prompt .ch-ok { color: #16a34a; font-weight: 700; }
+        .lab-prompt .ch-bad { color: #ffffff; background: #ef4444; border-radius: 3px; }
+        .lab-prompt .ch-cur { border-bottom: 3px solid var(--secondary); }
+        .lab-input {
+            width: 100%; padding: 13px 15px; border-radius: 8px;
+            border: 2px solid var(--secondary); background: #ffffff; color: #0f172a;
+            font-size: 1.1rem; font-family: 'Courier New', 'Noto Sans Oriya', monospace;
+            outline: none; user-select: text; -webkit-user-select: text;
+        }
+        .lab-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+        .lab-reset-btn {
+            background: var(--secondary); color: #ffffff; border: none;
+            padding: 10px 18px; border-radius: 6px; font-weight: 700; cursor: pointer;
+        }
+        .lab-reset-btn:hover { filter: brightness(0.92); }
+        .lab-note { font-size: 0.88rem; color: #64748b; }
+
+        /* Clean Mobile Single-Chapter Mode (?chapter=N) */
+        body.mobile-chapter-mode aside { display: none !important; }
+        body.mobile-chapter-mode .global-watermark { left: 0; width: 100vw; }
+        body.mobile-chapter-mode .main-content { padding: 14px 12px 115px 12px; }
+        body.mobile-chapter-mode .page-content { padding: 22px 16px; }
+        body.mobile-chapter-mode .page-content h1 { padding-right: 48px; font-size: 1.55rem; }
+
+        /* --- Shared Dark Mode Palette (localStorage['excellent_theme']) --- */
+        body.dark-mode {
+            --primary: #f8fafc;
+            --secondary: #38bdf8;
+            --bg-color: #0f172a;
+            --text-color: #cbd5e1;
+        }
+        body.dark-mode .main-content::-webkit-scrollbar-track { background: #0f172a; }
+        body.dark-mode .page-content { background: #1e293b; border: 1px solid #334155; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+        body.dark-mode h3 { color: #e2e8f0; }
+        body.dark-mode .highlight { color: #f87171; }
+        body.dark-mode .concept-box { background: rgba(14, 165, 233, 0.16); color: #e0f2fe; }
+        body.dark-mode .odia-box { background: rgba(245, 158, 11, 0.14); color: #fef3c7; }
+        body.dark-mode table { background: #1e293b; }
+        body.dark-mode th { background-color: #0f172a; color: #f8fafc; border-color: #334155; }
+        body.dark-mode td { border-color: #334155; color: #cbd5e1; }
+        body.dark-mode tr:nth-child(even) { background-color: rgba(15, 23, 42, 0.55); }
+        body.dark-mode .key { background: #0f172a; border-color: #475569; box-shadow: 0 2px 0 #334155; color: #f8fafc; }
+        body.dark-mode .floating-theme-btn { background: #1e293b; color: #f8fafc; border-color: #475569; }
+        body.dark-mode .lab-pill { background: #0f172a; border-color: #334155; color: #cbd5e1; }
+        body.dark-mode .lab-pill.active { background: #0284c7; border-color: #0284c7; color: #ffffff; }
+        body.dark-mode .lab-stat-card,
+        body.dark-mode .lab-prompt,
+        body.dark-mode .lab-input { background: #0f172a; border-color: #334155; color: #f8fafc; }
+        body.dark-mode .lab-note { color: #94a3b8; }
+
+        @media (max-width: 768px) {
+            .main-content { padding: 16px 12px 115px 12px; }
+            .page-content { padding: 22px 16px; }
+            .page-content h1 { padding-right: 46px; font-size: 1.55rem; }
+            .lab-stats { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
 <body>
 
     <div class="global-watermark"></div>
+    <button id="floating-theme-btn" class="floating-theme-btn" onclick="toggleDarkMode()" title="Toggle Dark / Light Mode" aria-label="Toggle Dark / Light Mode">🌙</button>
 
     <div class="main-wrapper">
         <aside id="sidebar">
@@ -327,17 +452,24 @@
                 <div class="sidebar-logo">
                     <img src="excellent institute logo.jpeg" alt="Excellent Institute Logo">
                 </div>
-                <h2>Typing Course Notes</h2>
+                <h2>English &amp; Odia Typing</h2>
                 <div class="print-hint">(Turn on Background Graphics in print settings)</div>
-                <button class="print-btn" onclick="window.print()">🖨️ Print Notes</button>
+                <div class="sidebar-btn-row">
+                    <button class="print-btn" onclick="window.print()">🖨️ Print Notes</button>
+                    <button id="theme-side-btn" class="theme-side-btn" onclick="toggleDarkMode()" title="Toggle Dark / Light Mode">🌙</button>
+                </div>
             </div>
             <nav>
-                <a href="#part1" class="nav-item">1. Intro & Posture</a>
+                <div class="nav-group-label">English Touch Typing</div>
+                <a href="#part1" class="nav-item">1. Intro &amp; Posture</a>
                 <a href="#part2" class="nav-item">2. Keyboard Layout</a>
                 <a href="#part3" class="nav-item">3. The Home Row</a>
-                <a href="#part4" class="nav-item">4. Top & Bottom Rows</a>
-                <a href="#part5" class="nav-item">5. Capital Letters & Numpad</a>
+                <a href="#part4" class="nav-item">4. Top &amp; Bottom Rows</a>
+                <a href="#part5" class="nav-item">5. Capital Letters &amp; Numpad</a>
                 <a href="#part6" class="nav-item">6. Keyboard Shortcuts</a>
+                <div class="nav-group-label">Odia &amp; Live Practice</div>
+                <a href="#part7" class="nav-item odia-nav">7. Odia Typing (<span class="odia">ଓଡ଼ିଆ ଟାଇପିଂ</span>)</a>
+                <a href="#part8" class="nav-item lab-nav">8. Live WPM Practice Lab</a>
             </nav>
         </aside>
 
@@ -706,6 +838,173 @@
                 </div>
             </section>
 
+            <!-- ========================================================= -->
+            <!-- PART 7: COMPLETE & VERIFIED ODIA TYPING GUIDE             -->
+            <!-- ========================================================= -->
+            <section id="part7" class="page-content">
+                <h1>Part 7: Odia Typing Guide (<span class="odia">ଓଡ଼ିଆ ଟାଇପିଂ</span>)</h1>
+
+                <div class="odia-box">
+                    <strong>Why Unicode Odia Typing Matters:</strong> Modern Odisha Government offices, online portals, MS Word, Excel, WhatsApp, and email all use <strong>Unicode Odia</strong> (standard fonts like <em>Kalinga</em>, <em>Nirmala UI</em>, and <em>Noto Sans Oriya</em>). Text typed in Unicode displays accurately on every computer and mobile phone without installing special legacy fonts.
+                </div>
+
+                <h2>1. Odia Typing Methods Explained</h2>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Method</th>
+                            <th>How It Works</th>
+                            <th>Where It Is Used</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Odia InScript (BIS Official Standard)</strong></td>
+                            <td>Official scientific layout standardized by the Bureau of Indian Standards (built into Windows 10/11 &amp; Linux). Left hand types vowels/matras; right hand types consonants.</td>
+                            <td>Fast touch typing, official Odisha government work, and skill tests where InScript is prescribed.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Odia Phonetic (Transliteration)</strong></td>
+                            <td>Type Odia using English spelling (e.g., <code>odisha</code> → <span class="odia">ଓଡ଼ିଶା</span>, <code>namaskar</code> → <span class="odia">ନମସ୍କାର</span>) using Windows Odia Phonetic or Google Input Tools.</td>
+                            <td>Beginners, quick applications, emails, notices, and everyday bilingual work.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Legacy Non-Unicode DTP (AkrutiOri / Sreelipi)</strong></td>
+                            <td>Older custom ASCII font mappings that assign Odia shapes onto English letter slots.</td>
+                            <td>Only older DTP print shops (PageMaker / CorelDraw). <em>Warning:</em> Legacy text turns into unreadable English letters if opened on a PC that lacks that exact font.</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h2>2. How to Enable Odia Keyboard on Windows 10 / 11</h2>
+                <ol style="padding-left: 22px; margin-bottom: 18px;">
+                    <li>Press <span class="key">Win</span> + <span class="key">I</span> to open <strong>Settings</strong>.</li>
+                    <li>Go to <strong>Time &amp; language → Language &amp; region → Add a language</strong>.</li>
+                    <li>Search for <strong>Odia (<span class="odia">ଓଡ଼ିଆ</span>)</strong>, click <strong>Next → Install</strong>.</li>
+                    <li>Click the <code>...</code> menu next to Odia → <strong>Language options → Add a keyboard</strong> and add <strong>Odia (InScript)</strong> and/or <strong>Odia Phonetic</strong>.</li>
+                    <li>Switch anytime between English and Odia using <span class="key">Win</span> + <span class="key">Space</span>.</li>
+                    <li><strong>Pro Tip for Practice:</strong> Press <span class="key">Win</span> + <span class="key">Ctrl</span> + <span class="key">O</span> to open Windows' built-in <strong>On-Screen Keyboard</strong>—it displays the exact Odia letter on every key live while you learn!</li>
+                </ol>
+
+                <h2>3. Official BIS Odia InScript — Left Hand (Vowels &amp; Matras)</h2>
+                <div class="concept-box">
+                    <strong>The InScript Left-Hand Rule:</strong> Pressing a left-hand key <em>without Shift</em> types the <strong>Matra (vowel sign)</strong>; holding <span class="key">Shift</span> + the exact same key types the <strong>Independent Vowel (<span class="odia">ସ୍ୱରବର୍ଣ୍ଣ</span>)</strong>!
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Key</th>
+                            <th>Without Shift (Matra / Sign)</th>
+                            <th>With <span class="key">Shift</span> (Independent Vowel)</th>
+                            <th>Example (<span class="key">K</span> = <span class="odia">କ</span>)</th>
+                        </tr>
+                        <tr><td><span class="key">D</span></td><td><span class="odia">୍</span> (Halant / Virama — joins consonants)</td><td><span class="odia">ଅ</span></td><td><span class="key">K</span> + <span class="key">D</span> + <span class="key">L</span> → <span class="odia">କ୍ତ</span></td></tr>
+                        <tr><td><span class="key">E</span></td><td><span class="odia">ା</span> (ଆ-କାର)</td><td><span class="odia">ଆ</span></td><td><span class="key">K</span> + <span class="key">E</span> → <span class="odia">କା</span></td></tr>
+                        <tr><td><span class="key">F</span></td><td><span class="odia">ି</span> (ହ୍ରସ୍ୱ ଇ-କାର)</td><td><span class="odia">ଇ</span></td><td><span class="key">K</span> + <span class="key">F</span> → <span class="odia">କି</span></td></tr>
+                        <tr><td><span class="key">R</span></td><td><span class="odia">ୀ</span> (ଦୀର୍ଘ ଈ-କାର)</td><td><span class="odia">ଈ</span></td><td><span class="key">K</span> + <span class="key">R</span> → <span class="odia">କୀ</span></td></tr>
+                        <tr><td><span class="key">G</span></td><td><span class="odia">ୁ</span> (ହ୍ରସ୍ୱ ଉ-କାର)</td><td><span class="odia">ଉ</span></td><td><span class="key">K</span> + <span class="key">G</span> → <span class="odia">କୁ</span></td></tr>
+                        <tr><td><span class="key">T</span></td><td><span class="odia">ୂ</span> (ଦୀର୍ଘ ଊ-କାର)</td><td><span class="odia">ଊ</span></td><td><span class="key">K</span> + <span class="key">T</span> → <span class="odia">କୂ</span></td></tr>
+                        <tr><td><span class="key">=</span></td><td><span class="odia">ୃ</span> (ଋ-କାର)</td><td><span class="odia">ଋ</span></td><td><span class="key">K</span> + <span class="key">=</span> → <span class="odia">କୃ</span></td></tr>
+                        <tr><td><span class="key">S</span></td><td><span class="odia">େ</span> (ଏ-କାର)</td><td><span class="odia">ଏ</span></td><td><span class="key">K</span> + <span class="key">S</span> → <span class="odia">କେ</span></td></tr>
+                        <tr><td><span class="key">W</span></td><td><span class="odia">ୈ</span> (ଐ-କାର)</td><td><span class="odia">ଐ</span></td><td><span class="key">K</span> + <span class="key">W</span> → <span class="odia">କୈ</span></td></tr>
+                        <tr><td><span class="key">A</span></td><td><span class="odia">ୋ</span> (ଓ-କାର)</td><td><span class="odia">ଓ</span></td><td><span class="key">K</span> + <span class="key">A</span> → <span class="odia">କୋ</span></td></tr>
+                        <tr><td><span class="key">Q</span></td><td><span class="odia">ୌ</span> (ଔ-କାର)</td><td><span class="odia">ଔ</span></td><td><span class="key">K</span> + <span class="key">Q</span> → <span class="odia">କୌ</span></td></tr>
+                        <tr><td><span class="key">X</span></td><td><span class="odia">ଂ</span> (ଅନୁସ୍ୱାର)</td><td><span class="odia">ଁ</span> (ଚନ୍ଦ୍ରବିନ୍ଦୁ)</td><td><span class="key">J</span> + <span class="key">X</span> + <span class="key">I</span> → <span class="odia">ରଂଗ</span></td></tr>
+                        <tr><td><span class="key">-</span></td><td><code>-</code> (Hyphen)</td><td><span class="odia">ଃ</span> (ବିସର୍ଗ)</td><td><span class="key">O</span> + <span class="key">G</span> + <span class="key">Shift+-</span> + <span class="key">Shift+K</span> → <span class="odia">ଦୁଃଖ</span></td></tr>
+                    </table>
+                </div>
+
+                <h2>4. Official BIS Odia InScript — Right Hand (Consonants)</h2>
+                <p><strong>Consonant Pairing Rule:</strong> Every consonant key pairs the plain sound (normal press) with its aspirated partner (<span class="key">Shift</span> press) — e.g., <span class="key">K</span> = <span class="odia">କ</span> and <span class="key">Shift+K</span> = <span class="odia">ଖ</span>; <span class="key">L</span> = <span class="odia">ତ</span> and <span class="key">Shift+L</span> = <span class="odia">ଥ</span>.</p>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Key</th>
+                            <th>Without Shift</th>
+                            <th>With <span class="key">Shift</span></th>
+                            <th>Key</th>
+                            <th>Without Shift</th>
+                            <th>With <span class="key">Shift</span></th>
+                        </tr>
+                        <tr><td><span class="key">K</span></td><td><span class="odia">କ</span></td><td><span class="odia">ଖ</span></td><td><span class="key">I</span></td><td><span class="odia">ଗ</span></td><td><span class="odia">ଘ</span></td></tr>
+                        <tr><td><span class="key">;</span></td><td><span class="odia">ଚ</span></td><td><span class="odia">ଛ</span></td><td><span class="key">P</span></td><td><span class="odia">ଜ</span></td><td><span class="odia">ଝ</span></td></tr>
+                        <tr><td><span class="key">'</span></td><td><span class="odia">ଟ</span></td><td><span class="odia">ଠ</span></td><td><span class="key">[</span></td><td><span class="odia">ଡ</span></td><td><span class="odia">ଢ</span></td></tr>
+                        <tr><td><span class="key">L</span></td><td><span class="odia">ତ</span></td><td><span class="odia">ଥ</span></td><td><span class="key">O</span></td><td><span class="odia">ଦ</span></td><td><span class="odia">ଧ</span></td></tr>
+                        <tr><td><span class="key">H</span></td><td><span class="odia">ପ</span></td><td><span class="odia">ଫ</span></td><td><span class="key">Y</span></td><td><span class="odia">ବ</span></td><td><span class="odia">ଭ</span></td></tr>
+                        <tr><td><span class="key">C</span></td><td><span class="odia">ମ</span></td><td><span class="odia">ଣ</span></td><td><span class="key">V</span></td><td><span class="odia">ନ</span></td><td>—</td></tr>
+                        <tr><td><span class="key">J</span></td><td><span class="odia">ର</span></td><td>—</td><td><span class="key">N</span></td><td><span class="odia">ଲ</span></td><td><span class="odia">ଳ</span></td></tr>
+                        <tr><td><span class="key">M</span></td><td><span class="odia">ସ</span></td><td><span class="odia">ଶ</span></td><td><span class="key">,</span></td><td><code>,</code></td><td><span class="odia">ଷ</span></td></tr>
+                        <tr><td><span class="key">/</span></td><td><span class="odia">ଯ</span></td><td><span class="odia">ୟ</span></td><td><span class="key">U</span></td><td><span class="odia">ହ</span></td><td><span class="odia">ଙ</span></td></tr>
+                        <tr><td><span class="key">]</span></td><td><span class="odia">଼</span> (Nukta: makes <span class="odia">ଡ଼</span> / <span class="odia">ଢ଼</span>)</td><td><span class="odia">ଞ</span></td><td><span class="key">.</span></td><td><code>.</code></td><td><span class="odia">।</span> (Purna Chheda)</td></tr>
+                    </table>
+                </div>
+
+                <h2>5. Mastering Juktakhyara (<span class="odia">ଯୁକ୍ତାକ୍ଷର</span>), Nukta, Refa &amp; Phala</h2>
+                <div class="concept-box">
+                    <strong>Universal Formula for ANY Odia Conjunct:</strong> Press <strong>Consonant 1 + <span class="key">D</span> (<span class="odia">୍</span> Halant) + Consonant 2</strong>. Always type the vowel Matra <em>after</em> the final consonant! For <span class="odia">ଡ଼</span> and <span class="odia">ଢ଼</span>, type <span class="odia">ଡ</span> (<span class="key">[</span>) or <span class="odia">ଢ</span> (<span class="key">Shift+[</span>) followed immediately by <strong>Nukta (<span class="key">]</span>)</strong>.
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th>Odia Word</th>
+                            <th>Exact InScript Keystrokes</th>
+                            <th>Rule Demonstrated</th>
+                        </tr>
+                        <tr><td><span class="odia">କମଳ</span></td><td><span class="key">K</span> <span class="key">C</span> <span class="key">Shift+N</span></td><td>Plain consonants without matras</td></tr>
+                        <tr><td><span class="odia">ଭାରତ</span></td><td><span class="key">Shift+Y</span> <span class="key">E</span> <span class="key">J</span> <span class="key">L</span></td><td>Consonant (<span class="odia">ଭ</span>) + Aa-kar (<span class="odia">ା</span>)</td></tr>
+                        <tr><td><span class="odia">ଓଡ଼ିଶା</span></td><td><span class="key">Shift+A</span> <span class="key">[</span> <span class="key">]</span> <span class="key">F</span> <span class="key">Shift+M</span> <span class="key">E</span></td><td>Nukta (<span class="odia">ଡ+଼=ଡ଼</span>) + I-kar (<span class="odia">ି</span>)</td></tr>
+                        <tr><td><span class="odia">କର୍ମ</span></td><td><span class="key">K</span> <span class="key">J</span> <span class="key">D</span> <span class="key">C</span></td><td>Refa (<span class="odia">ର + ୍ + ମ</span> = <span class="odia">ର୍ମ</span>)</td></tr>
+                        <tr><td><span class="odia">ପ୍ର</span></td><td><span class="key">H</span> <span class="key">D</span> <span class="key">J</span></td><td>Ra-phala (<span class="odia">ପ + ୍ + ର</span>)</td></tr>
+                        <tr><td><span class="odia">କ୍ଷ</span></td><td><span class="key">K</span> <span class="key">D</span> <span class="key">Shift+,</span></td><td>Conjunct (<span class="odia">କ + ୍ + ଷ</span>)</td></tr>
+                        <tr><td><span class="odia">ଜ୍ଞ</span></td><td><span class="key">P</span> <span class="key">D</span> <span class="key">Shift+]</span></td><td>Conjunct (<span class="odia">ଜ + ୍ + ଞ</span>)</td></tr>
+                        <tr><td><span class="odia">ନମସ୍କାର</span></td><td><span class="key">V</span> <span class="key">C</span> <span class="key">M</span> <span class="key">D</span> <span class="key">K</span> <span class="key">E</span> <span class="key">J</span></td><td>Juktakhyara (<span class="odia">ସ୍କ</span>) + Aa-kar (<span class="odia">ା</span>)</td></tr>
+                        <tr><td><span class="odia">ସ୍କୁଲ</span></td><td><span class="key">M</span> <span class="key">D</span> <span class="key">K</span> <span class="key">G</span> <span class="key">N</span></td><td>Juktakhyara (<span class="odia">ସ୍କ</span>) + U-kar (<span class="odia">ୁ</span>)</td></tr>
+                        <tr><td><span class="odia">କମ୍ପ୍ୟୁଟର</span></td><td><span class="key">K</span> <span class="key">C</span> <span class="key">D</span> <span class="key">H</span> <span class="key">D</span> <span class="key">/</span> <span class="key">G</span> <span class="key">'</span> <span class="key">J</span></td><td>Ya-phala always uses <span class="odia">ଯ</span> (<span class="key">/</span>): <span class="odia">ମ+୍+ପ+୍+ଯ+ୁ</span></td></tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- PART 8: INTERACTIVE LIVE WPM & ACCURACY PRACTICE LAB      -->
+            <!-- ========================================================= -->
+            <section id="part8" class="page-content">
+                <h1>Part 8: Live Typing Practice Lab (WPM &amp; Accuracy)</h1>
+                <p>Choose a structured drill below and type inside the practice box. Standard formula used: <strong>Net WPM = ((Correct Characters ÷ 5) ÷ Minutes)</strong>. For the Odia drill, switch your system keyboard to Odia using <span class="key">Win</span> + <span class="key">Space</span>.</p>
+
+                <div class="lab-pills">
+                    <button type="button" class="lab-pill active" onclick="selectDrill('home', this)">1. Home Row</button>
+                    <button type="button" class="lab-pill" onclick="selectDrill('top', this)">2. Top + Home</button>
+                    <button type="button" class="lab-pill" onclick="selectDrill('bottom', this)">3. Bottom Row</button>
+                    <button type="button" class="lab-pill" onclick="selectDrill('sentence', this)">4. Full English</button>
+                    <button type="button" class="lab-pill" onclick="selectDrill('numbers', this)">5. Numbers &amp; Symbols</button>
+                    <button type="button" class="lab-pill" onclick="selectDrill('odia', this)">6. Odia (<span class="odia">ଓଡ଼ିଆ</span>)</button>
+                </div>
+
+                <div class="lab-stats">
+                    <div class="lab-stat-card">
+                        <div class="lab-stat-val" id="lab-wpm">0</div>
+                        <div class="lab-stat-lbl">Net WPM</div>
+                    </div>
+                    <div class="lab-stat-card">
+                        <div class="lab-stat-val" id="lab-acc">100%</div>
+                        <div class="lab-stat-lbl">Accuracy</div>
+                    </div>
+                    <div class="lab-stat-card">
+                        <div class="lab-stat-val" id="lab-err">0</div>
+                        <div class="lab-stat-lbl">Errors</div>
+                    </div>
+                    <div class="lab-stat-card">
+                        <div class="lab-stat-val" id="lab-time">0s</div>
+                        <div class="lab-stat-lbl">Time</div>
+                    </div>
+                </div>
+
+                <div id="lab-prompt" class="lab-prompt"></div>
+                <input type="text" id="lab-input" class="lab-input" placeholder="Click here and start typing the highlighted text above..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="handleLabTyping()">
+                <div class="lab-actions">
+                    <button type="button" class="lab-reset-btn" onclick="resetLab()">↺ Restart Drill</button>
+                    <span id="lab-status" class="lab-note">Timer starts automatically on your first keystroke.</span>
+                </div>
+            </section>
+
             <div class="print-footer">
                 <strong>Excellent institute</strong> | Teacher colony, near SBI bank, Surada | Ph: 8658219398, 6371305069<br><br>
                 Student Name: _______________________ Date: _________
@@ -730,11 +1029,133 @@
         let isDragging = false;
         let startY, startScrollTop;
 
-        // When the mouse button is pressed inside the content area
+        // --- Shared Dark / Light Mode (Synced via localStorage['excellent_theme']) ---
+        function syncThemeButtons() {
+            const icon = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            const flt = document.getElementById('floating-theme-btn');
+            const side = document.getElementById('theme-side-btn');
+            if (flt) flt.textContent = icon;
+            if (side) side.textContent = icon;
+        }
+        function applySavedTheme() {
+            try {
+                if (localStorage.getItem('excellent_theme') === 'dark') {
+                    document.body.classList.add('dark-mode');
+                }
+            } catch (e) {}
+            syncThemeButtons();
+        }
+        function toggleDarkMode() {
+            const isDark = document.body.classList.toggle('dark-mode');
+            try { localStorage.setItem('excellent_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+            syncThemeButtons();
+        }
+        window.toggleDarkMode = toggleDarkMode;
+        applySavedTheme();
+
+        // --- Interactive Live Typing Lab Engine ---
+        const DRILLS = {
+            home: "asdf jkl; asdf jkl; fall sad lad ask flask dad glad half all glass dash hall",
+            top: "the quick quiet writer types every word with steady rhythm and pure focus",
+            bottom: "zebra box cave van bank name map calm zone mix vice next exam back move",
+            sentence: "Practice touch typing daily with ninety five percent accuracy before pushing speed.",
+            numbers: "Bill #1048: Date 27-12-2026 | Total Rs. 4,590.50 (18% GST) - ID@761108",
+            odia: "ନମସ୍କାର ଭାରତ ଓଡ଼ିଶା କମଳ କର୍ମ ସ୍କୁଲ କମ୍ପ୍ୟୁଟର"
+        };
+        let activeDrillKey = 'home';
+        let labStartTime = null;
+        let labTimer = null;
+
+        function renderLabPrompt(typed) {
+            const promptEl = document.getElementById('lab-prompt');
+            if (!promptEl) return;
+            const target = Array.from(DRILLS[activeDrillKey]);
+            const typedChars = Array.from(typed || '');
+            let html = '';
+            target.forEach((ch, idx) => {
+                const safe = ch === '&' ? '&amp;' : ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : ch;
+                if (idx < typedChars.length) {
+                    html += typedChars[idx] === ch
+                        ? `<span class="ch-ok">${safe}</span>`
+                        : `<span class="ch-bad">${safe}</span>`;
+                } else if (idx === typedChars.length) {
+                    html += `<span class="ch-cur">${safe}</span>`;
+                } else {
+                    html += safe;
+                }
+            });
+            promptEl.innerHTML = html;
+        }
+
+        function selectDrill(key, btn) {
+            activeDrillKey = key;
+            document.querySelectorAll('.lab-pill').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            resetLab();
+            document.getElementById('lab-input')?.focus();
+        }
+
+        function resetLab() {
+            clearInterval(labTimer);
+            labTimer = null;
+            labStartTime = null;
+            const inp = document.getElementById('lab-input');
+            if (inp) inp.value = '';
+            const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            set('lab-wpm', '0');
+            set('lab-acc', '100%');
+            set('lab-err', '0');
+            set('lab-time', '0s');
+            set('lab-status', 'Timer starts automatically on your first keystroke.');
+            renderLabPrompt('');
+        }
+
+        function updateLabStats() {
+            const inp = document.getElementById('lab-input');
+            if (!inp || !labStartTime) return;
+            const typed = Array.from(inp.value);
+            const target = Array.from(DRILLS[activeDrillKey]);
+            const elapsedSec = Math.max(1, Math.floor((Date.now() - labStartTime) / 1000));
+            const elapsedMin = Math.max(0.05, (Date.now() - labStartTime) / 60000);
+
+            let correct = 0, errors = 0;
+            typed.forEach((ch, i) => {
+                if (ch === target[i]) correct++;
+                else errors++;
+            });
+            const acc = typed.length ? Math.round((correct / typed.length) * 100) : 100;
+            const wpm = Math.round((correct / 5) / elapsedMin);
+
+            document.getElementById('lab-wpm').textContent = String(wpm);
+            document.getElementById('lab-acc').textContent = acc + '%';
+            document.getElementById('lab-err').textContent = String(errors);
+            document.getElementById('lab-time').textContent = elapsedSec + 's';
+
+            if (typed.length >= target.length) {
+                clearInterval(labTimer);
+                labTimer = null;
+                document.getElementById('lab-status').textContent = `🎉 Drill complete! Final Speed: ${wpm} WPM at ${acc}% accuracy.`;
+            }
+        }
+
+        function handleLabTyping() {
+            const inp = document.getElementById('lab-input');
+            if (!labStartTime && inp.value.length > 0) {
+                labStartTime = Date.now();
+                labTimer = setInterval(updateLabStats, 500);
+                document.getElementById('lab-status').textContent = 'Keep your eyes on the highlighted text above...';
+            }
+            renderLabPrompt(inp.value);
+            updateLabStats();
+        }
+        resetLab();
+
+        // When the mouse button is pressed inside the content area (skip inputs/buttons!)
         contentArea.addEventListener('mousedown', (e) => {
+            if (['INPUT', 'BUTTON', 'A', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) || e.target.closest('button')) return;
             isDragging = true;
             contentArea.classList.add('active'); // CSS hook for grabbing cursor
-            
+
             // Get initial mouse and scroll positions
             startY = e.pageY - contentArea.offsetTop;
             startScrollTop = contentArea.scrollTop;
@@ -772,6 +1193,7 @@
 
         window.loadContent = function(index) {
             if (index < 0 || index >= sections.length) return;
+            document.body.classList.add('mobile-chapter-mode');
             if (sidebar) sidebar.style.display = 'none';
             sections.forEach((sec, i) => {
                 sec.style.display = (i === index) ? 'block' : 'none';
